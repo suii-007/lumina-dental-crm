@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#F8FAFC"/>
+  <rect x="28" y="28" width="744" height="444" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <!-- Frosted glass partition -->
+  <rect x="52" y="54" width="210" height="340" rx="8" fill="#F0FDFA" stroke="#CCFBF1" stroke-width="2"/>
+  <line x1="52" y1="160" x2="262" y2="160" stroke="#99F6E4" stroke-width="1.5"/>
+  <line x1="52" y1="280" x2="262" y2="280" stroke="#99F6E4" stroke-width="1.5"/>
+  <!-- Overhead surgical LED arm -->
+  <path d="M410 54V112L492 152" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="508" cy="158" rx="44" ry="14" transform="rotate(16 508 158)" fill="#0F172A"/>
+  <ellipse cx="506" cy="162" rx="34" ry="7" transform="rotate(16 506 162)" fill="#99F6E4"/>
+  <!-- Ergonomic dental chair -->
+  <path d="M312 316C312 300 326 288 342 288H490C512 288 532 276 550 250L580 206C588 194 606 198 608 212C610 228 594 256 574 284C552 314 522 336 488 336H342C326 336 312 328 312 316Z" fill="#0F766E" opacity="0.14" stroke="#0F766E" stroke-width="2.5"/>
+  <rect x="424" y="336" width="68" height="72" rx="8" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="380" y="408" width="156" height="18" rx="9" fill="#CBD5E1"/>
+  <!-- Delivery cart & intraoral scanner -->
+  <rect x="614" y="250" width="112" height="156" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="630" y="268" width="80" height="48" rx="6" fill="#0F172A"/>
+  <path d="M642 296L656 284L670 294L694 278" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="632" y="334" width="76" height="10" rx="5" fill="#94A3B8"/>
+  <rect x="632" y="356" width="52" height="10" rx="5" fill="#CBD5E1"/>
+</svg>

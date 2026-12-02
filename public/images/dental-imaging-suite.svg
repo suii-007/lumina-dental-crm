@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#F8FAFC"/>
+  <rect x="28" y="28" width="744" height="444" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <!-- CBCT 3D Scanner Unit -->
+  <rect x="100" y="96" width="56" height="320" rx="12" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
+  <rect x="130" y="128" width="186" height="28" rx="8" fill="#0F172A"/>
+  <path d="M276 156V210C276 238 254 260 226 260C198 260 176 238 176 210V156" stroke="#0F766E" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="226" cy="212" r="24" fill="#F0FDFA" stroke="#14B8A6" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <!-- Diagnostic workstation monitor -->
+  <rect x="404" y="114" width="308" height="214" rx="12" fill="#0F172A" stroke="#334155" stroke-width="3"/>
+  <rect x="422" y="132" width="272" height="178" rx="6" fill="#0A1920"/>
+  <!-- Stylized arch & tooth scan lines -->
+  <path d="M474 252C474 196 510 162 558 162C606 162 642 196 642 252" stroke="#14B8A6" stroke-width="3" stroke-dasharray="5 5"/>
+  <g fill="#134E4A" stroke="#2DD4BF" stroke-width="1.5">
+    <rect x="488" y="218" width="16" height="22" rx="4"/>
+    <rect x="510" y="194" width="16" height="22" rx="4"/>
+    <rect x="534" y="180" width="16" height="22" rx="4"/>
+    <rect x="562" y="180" width="16" height="22" rx="4"/>
+    <rect x="586" y="194" width="16" height="22" rx="4"/>
+    <rect x="608" y="218" width="16" height="22" rx="4"/>
+  </g>
+  <rect x="536" y="328" width="44" height="44" fill="#94A3B8"/>
+  <rect x="484" y="372" width="148" height="14" rx="7" fill="#CBD5E1"/>
+</svg>

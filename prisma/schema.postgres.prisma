@@ -1,0 +1,164 @@
+// prisma/schema.postgres.prisma
+// Production PostgreSQL schema with native enums for multi-doctor dental clinic isolation.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum BookingSource {
+  WEBSITE
+  WHATSAPP
+  RECEPTION
+}
+
+enum AppointmentStatus {
+  BOOKED
+  CONFIRMED
+  CHECKED_IN
+  IN_CONSULTATION
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum InvoiceStatus {
+  PAID
+  PARTIAL
+  PENDING
+}
+
+model Doctor {
+  id              String            @id @default(cuid())
+  name            String
+  department      String
+  qualification   String
+  chamberNo       String?
+  consultFee      Int
+  opdTimings      String            @default("09:00 AM - 01:30 PM")
+  experienceYears Int               @default(10)
+  bio             String?
+  isActive        Boolean           @default(true)
+  appointments    Appointment[]
+  medicalRecords  MedicalRecord[]
+  invoices        Invoice[]
+  automationLogs  AutomationLog[]
+}
+
+model Patient {
+  id              String            @id @default(cuid())
+  patientCode     String            @unique
+  fullName        String
+  phone           String            @unique
+  age             Int?
+  gender          String?
+  bloodGroup      String?
+  allergies       String?
+  chronicHistory  String?
+  dentalChartJson Json?
+  createdAt       DateTime          @default(now())
+  appointments    Appointment[]
+  medicalRecords  MedicalRecord[]
+  documents       PatientDocument[]
+  invoices        Invoice[]
+}
+
+model Appointment {
+  id              String            @id @default(cuid())
+  referenceCode   String            @unique
+  doctorId        String
+  patientId       String
+  appointmentDate String
+  timeSlot        String
+  slotLockKey     String?           @unique
+  visitReason     String
+  toothFocus      String?
+  source          BookingSource     @default(WEBSITE)
+  status          AppointmentStatus @default(BOOKED)
+  reminder24hSent Boolean           @default(false)
+  reminder2hSent  Boolean           @default(false)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  doctor  Doctor  @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  @@index([doctorId, appointmentDate])
+  @@index([patientId])
+}
+
+model MedicalRecord {
+  id            String   @id @default(cuid())
+  patientId     String
+  doctorId      String
+  visitDate     String
+  toothNumber   String?
+  vitals        Json?
+  diagnosis     String
+  procedureDone String?
+  prescription  String
+  notes         String?
+  createdAt     DateTime @default(now())
+
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  doctor  Doctor  @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  @@index([patientId, doctorId])
+}
+
+model PatientDocument {
+  id         String   @id @default(cuid())
+  patientId  String
+  title      String
+  docType    String
+  uploadedAt String
+  fileSize   String   @default("480 KB")
+  fileUrl    String
+  summary    String?
+  createdAt  DateTime @default(now())
+
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  @@index([patientId])
+}
+
+model Invoice {
+  id            String        @id @default(cuid())
+  invoiceNumber String        @unique
+  patientId     String
+  doctorId      String
+  lineItemsJson Json
+  subtotal      Int
+  taxRate       Int           @default(0)
+  taxAmount     Int           @default(0)
+  totalAmount   Int
+  paidAmount    Int           @default(0)
+  status        InvoiceStatus @default(PENDING)
+  issuedAt      DateTime      @default(now())
+
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  doctor  Doctor  @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  @@index([doctorId, issuedAt])
+  @@index([patientId])
+}
+
+model AutomationLog {
+  id        String   @id @default(cuid())
+  channel   String
+  recipient String
+  doctorId  String?
+  summary   String
+  payload   String?
+  status    String   @default("DELIVERED")
+  createdAt DateTime @default(now())
+
+  doctor Doctor? @relation(fields: [doctorId], references: [id], onDelete: SetNull)
+
+  @@index([doctorId, createdAt])
+}

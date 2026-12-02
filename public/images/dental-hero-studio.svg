@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bgWall" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F8FA"/>
+      <stop offset="100%" stop-color="#E7EEF2"/>
+    </linearGradient>
+    <linearGradient id="sunbeam" x1="140" y1="40" x2="620" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#F0FDFA" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="oak" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D6C2A8"/>
+      <stop offset="100%" stop-color="#B89F80"/>
+    </linearGradient>
+    <linearGradient id="tealAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgWall)"/>
+  <!-- Tall architectural studio windows -->
+  <rect x="44" y="42" width="160" height="400" rx="4" fill="#DCE8EE" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="220" y="42" width="160" height="400" rx="4" fill="#E3EDF2" stroke="#CBD5E1" stroke-width="2"/>
+  <line x1="124" y1="42" x2="124" y2="442" stroke="#CBD5E1" stroke-width="2"/>
+  <line x1="300" y1="42" x2="300" y2="442" stroke="#CBD5E1" stroke-width="2"/>
+  <polygon points="44,42 380,42 660,520 200,520" fill="url(#sunbeam)"/>
+
+  <!-- Limestone floor -->
+  <rect x="0" y="442" width="800" height="158" fill="#EAECEF"/>
+  <line x1="0" y1="442" x2="800" y2="442" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Architectural acoustic slatted wood wall -->
+  <rect x="430" y="72" width="320" height="370" rx="6" fill="#F1EDE6" stroke="#D6CFC4" stroke-width="1.5"/>
+  <g stroke="#C7B9A5" stroke-width="4" opacity="0.65">
+    <line x1="454" y1="88" x2="454" y2="428"/>
+    <line x1="472" y1="88" x2="472" y2="428"/>
+    <line x1="490" y1="88" x2="490" y2="428"/>
+    <line x1="508" y1="88" x2="508" y2="428"/>
+    <line x1="526" y1="88" x2="526" y2="428"/>
+    <line x1="544" y1="88" x2="544" y2="428"/>
+    <line x1="562" y1="88" x2="562" y2="428"/>
+    <line x1="580" y1="88" x2="580" y2="428"/>
+  </g>
+
+  <!-- Minimalist clinical dental emblem on wall -->
+  <circle cx="662" cy="186" r="46" fill="#FFFFFF" stroke="#0F766E" stroke-width="2"/>
+  <path d="M645 174C645 162 656 158 662 162C668 158 679 162 679 174C679 186 673 196 671 210C670 214 666 214 665 208L662 194L659 208C658 214 654 214 653 210C651 196 645 186 645 174Z" stroke="#0F766E" stroke-width="2.5" fill="#F0FDFA"/>
+
+  <!-- Modern curved reception / triage desk -->
+  <rect x="260" y="348" width="420" height="114" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="280" y="348" width="380" height="16" rx="4" fill="url(#oak)"/>
+  <rect x="296" y="390" width="170" height="72" rx="6" fill="url(#tealAccent)" opacity="0.92"/>
+  <!-- Reception display screen -->
+  <rect x="498" y="304" width="64" height="44" rx="4" fill="#0F172A"/>
+  <rect x="503" y="309" width="54" height="32" rx="2" fill="#14B8A6" opacity="0.25"/>
+  <rect x="524" y="348" width="12" height="6" fill="#64748B"/>
+
+  <!-- Lounge chair & indoor plant -->
+  <rect x="92" y="378" width="96" height="64" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="102" y="362" width="76" height="28" rx="8" fill="#0F766E" opacity="0.16"/>
+  <rect x="106" y="442" width="6" height="24" fill="#64748B"/>
+  <rect x="168" y="442" width="6" height="24" fill="#64748B"/>
+
+  <!-- Olive tree planter -->
+  <rect x="706" y="390" width="54" height="68" rx="8" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="733" y1="390" x2="733" y2="290" stroke="#8C7A6B" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="718" cy="296" r="24" fill="#0F766E" opacity="0.22"/>
+  <circle cx="746" cy="284" r="28" fill="#0F766E" opacity="0.3"/>
+  <circle cx="732" cy="264" r="22" fill="#14B8A6" opacity="0.22"/>
+</svg>
